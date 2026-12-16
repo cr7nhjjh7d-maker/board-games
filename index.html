@@ -285,6 +285,45 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .archive-row .a-txt b{font-size:13.5px;color:var(--ink);font-weight:600}
 .archive-row .a-txt span{font-size:11.5px;color:var(--ink3)}
 .archive-row .a-go{font-size:12px;color:var(--jade);font-weight:600;flex:none}
+
+/* ---------- 온라인 대전 · 전체 랭킹 ---------- */
+.duo-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.duo-card{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);text-align:left;min-width:0}
+.duo-card:active{transform:scale(.99)}
+.duo-card .d-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--jade-soft);font-size:14px;flex:none}
+.duo-card .d-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.duo-card .d-txt b{font-size:13px;font-weight:600}
+.duo-card .d-txt span{font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.online-bar{display:flex;align-items:center;gap:8px;padding:7px 10px;margin:0 0 8px;border-radius:11px;background:var(--jade-soft);color:var(--jade);font-size:12px;font-weight:600}
+.online-bar .ob-code{font-family:var(--font-n);letter-spacing:1.2px;font-size:13px;font-weight:600}
+.online-bar .ob-opp{font-weight:400;opacity:.85;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.online-bar .ob-state{margin-left:auto;white-space:nowrap}
+.online-block{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.online-block .ob-h{font-size:12.5px;font-weight:700;margin:0 0 8px}
+.online-input{width:100%;height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:0 12px;font-size:14px;font-family:inherit;margin:0 0 8px;outline:none}
+.online-input:focus{border-color:var(--jade)}
+.online-input.code{font-family:var(--font-n);letter-spacing:3px;text-transform:uppercase;font-size:19px;text-align:center}
+.online-btn{width:100%;height:42px;border-radius:11px;background:var(--panel);border:1px solid var(--line2);font-size:13.5px;font-weight:600;color:var(--ink)}
+.online-btn:active{filter:brightness(.97)}
+.online-btn.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.online-hint{font-size:11.5px;color:var(--ink3);margin:0 0 8px}
+.online-note{font-size:11px;line-height:1.62;color:var(--ink3);margin:8px 0 0}
+.online-check{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:11.5px;color:var(--ink2)}
+.online-check input{width:16px;height:16px;accent-color:#2f6b5a}
+.room-code{font-family:var(--font-n);font-size:34px;letter-spacing:7px;text-align:center;padding:14px 0 13px;border-radius:14px;background:var(--panel2);border:1px dashed var(--line2);margin:6px 0 12px;color:var(--ink)}
+.room-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rank-wrap{min-height:60px}
+.rank-list{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.rank-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:9px 11px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.rank-row.me{border-color:var(--jade);background:var(--jade-soft)}
+.rank-row .rk{font-family:var(--font-n);font-size:15px;color:var(--ink2);text-align:center}
+.rank-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rank-row .rk-me{font-style:normal;font-size:10px;font-weight:700;color:var(--jade)}
+.rank-row .rt{font-family:var(--font-n);font-size:15px;font-weight:600}
+.rank-row .rec{grid-column:2 / -1;font-size:10.5px;color:var(--ink3);font-family:var(--font-n);margin-top:-4px}
+.rank-empty{padding:16px 4px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.6}
+.rank-empty + .online-btn{margin-bottom:10px}
+@media (max-width:380px){.duo-card .d-txt span{display:none}}
 .arc-item{width:100%;display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;text-align:left}
 .arc-item:active{background:var(--panel)}
 .arc-item .ai-tag{flex:none;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 7px;background:var(--jade-soft);color:var(--jade)}
@@ -306,6 +345,13 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .replay-info{padding:8px 2px 2px;font-size:12.5px;color:var(--ink2);min-height:22px;line-height:1.45}
 .replay-info .replay-move{font-family:var(--font-n);letter-spacing:.3px;color:var(--ink)}
 .replay-range{width:100%;accent-color:var(--accent);margin:2px 0 8px}
+.replay-marks{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 10px;min-height:8px}
+.mk-hint{font-size:11.5px;color:var(--ink3);line-height:1.5}
+.mk-chip{font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink2);font-family:var(--font-n);letter-spacing:.2px}
+.mk-chip.on{background:var(--gold);border-color:transparent;color:#fff}
+.replay-ctl .rb.on{background:var(--gold);border-color:transparent;color:#fff}
+.rev-honest{margin:-2px 0 10px;padding:9px 11px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-size:11.5px;line-height:1.55;color:var(--ink2)}
+.rev-conf{font-size:10.5px;color:var(--ink3)}
 .replay-ctl{display:flex;gap:8px;padding:0 0 8px}
 .replay-ctl .rb{flex:1;height:42px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
 .replay-ctl .rb:active{background:var(--panel2)}
@@ -359,6 +405,10 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
     <div id="homeResume" class="hidden"></div>
     <div id="dailyRow"></div>
     <div class="cards" id="cards"></div>
+    <div class="duo-row">
+      <button class="duo-card" id="btnOnline" type="button"><span class="d-ico">🌐</span><span class="d-txt"><b>온라인 대전</b><span>6자리 코드로 1:1</span></span></button>
+      <button class="duo-card" id="btnRank" type="button"><span class="d-ico">🏆</span><span class="d-txt"><b>전체 랭킹</b><span>종목별 상위 기록</span></span></button>
+    </div>
     <button class="learn-row" id="btnLearn" type="button"><span class="l-ico">👀</span><span class="l-txt"><b>관전·학습</b><span>AI끼리 두는 걸 지켜보고 복기로 되짚어 보세요</span></span><span class="l-go">열기 ›</span></button>
     <div id="homeStats"></div>
     <button class="archive-row" id="btnArchive" type="button"><span class="a-ico">📜</span><span class="a-txt"><b>지난 기보</b><span id="archiveCount">아직 저장된 기보가 없어요</span></span><span class="a-go">열기 ›</span></button>
@@ -430,6 +480,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <button class="chip-btn" id="btnReview">복기 분석</button>
       <button class="chip-btn" id="btnTwoP" type="button" aria-pressed="false">2인 대전</button>
     </div>
+    <div class="online-bar hidden" id="onlineBar"><button class="ob-code" id="obCode" type="button">방 —</button><span class="ob-opp" id="obOpp"></span><span class="ob-state" id="obState">—</span></div>
     <div class="onboard" id="onboardTip"><span>도구가 두 줄로 모두 보여요. <b>자동 대국</b>으로 AI끼리 두는 모습을 지켜보고, <b>복기 분석</b>으로 최근 수를 되짚어 보세요.</span><button id="onboardClose" type="button">확인</button></div>
     <div class="auto-bar hidden" id="autoBar">
       <div class="seg" id="autoSpeed" role="group" aria-label="관전 속도">
@@ -466,8 +517,10 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
     <input class="replay-range" id="replayRange" type="range" min="0" max="0" step="1" value="0" aria-label="수순 이동">
     <div class="replay-ctl">
       <button class="rb" id="btnReplayPrev" type="button">◀ 이전 수</button>
+      <button class="rb" id="btnReplayMark" type="button" aria-pressed="false">☆ 북마크</button>
       <button class="rb" id="btnReplayNext" type="button">다음 수 ▶</button>
     </div>
+    <div class="replay-marks" id="replayMarks"></div>
     <div class="replay-actions">
       <button class="bar-btn" id="btnReplayReview" type="button">🔍 복기 분석</button>
       <button class="bar-btn primary" id="btnReplayHome" type="button">홈으로</button>
@@ -478,11 +531,13 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 <div class="toast hidden" id="toast"></div>
 <noscript><div style="padding:24px;font:15px/1.7 system-ui,sans-serif;text-align:center">이 게임은 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜고 새로고침해 주세요.</div></noscript>
 
+<script>window.__BG_API = 'https://board-games-api.boardgames-lobby.workers.dev';</script>
 <script src="sfx.min.js"></script>
 <script src="engine-omok.min.js"></script>
 <script src="engine-chess.min.js"></script>
 <script src="engine-janggi.min.js"></script>
 <script src="engine-go.min.js"></script>
+<script src="online.min.js"></script>
 <script src="app.min.js"></script>
 <script src="features.min.js"></script>
 </body>
