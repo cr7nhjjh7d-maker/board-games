@@ -303,6 +303,10 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .online-bar .ob-code{font-family:var(--font-n);letter-spacing:1.2px;font-size:13px;font-weight:600}
 .online-bar .ob-opp{font-weight:400;opacity:.85;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .online-bar .ob-state{margin-left:auto;white-space:nowrap}
+.online-bar .ob-copy{min-height:44px;min-width:44px;padding:0 12px;border-radius:9px;border:1px solid var(--jade);background:var(--panel);color:var(--jade);font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.online-alert{position:fixed;left:50%;top:14px;transform:translate(-50%,-12px);z-index:70;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:700;line-height:1.4;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.online-alert.show{opacity:1;transform:translate(-50%,0)}
+.copy-fallback{font-size:24px;letter-spacing:5px;height:56px;-webkit-user-select:all;user-select:all}
 .online-block{margin:0 0 12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
 .online-block .ob-h{font-size:12.5px;font-weight:700;margin:0 0 8px}
 .online-input{width:100%;height:42px;border-radius:11px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);padding:0 12px;font-size:14px;font-family:inherit;margin:0 0 8px;outline:none}
@@ -516,6 +520,8 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .tet-btn.hold{height:44px}
 .mk-chip{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
 .arc-item{min-height:44px}
+.online-bar .ob-copy{min-height:44px;min-width:44px}
+.copy-fallback{min-height:56px}
 </style>
 </head>
 <body>
@@ -664,7 +670,8 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <div class="tet-strip-item" title="다음 블록"><canvas id="tetVN1" width="68" height="52"></canvas></div>
       <div class="tet-strip-item" title="다음 블록"><canvas id="tetVN2" width="68" height="52"></canvas></div>
     </div>
-    <div class="online-bar hidden" id="onlineBar"><button class="ob-code" id="obCode" type="button">방 —</button><span class="ob-opp" id="obOpp"></span><span class="ob-state" id="obState">—</span></div>
+    <div class="online-bar hidden" id="onlineBar"><button class="ob-code" id="obCode" type="button" aria-label="방 코드 복사">방 —</button><button class="ob-copy" id="obCopy" type="button" aria-label="방 코드 복사">복사</button><span class="ob-opp" id="obOpp"></span><span class="ob-state" id="obState">—</span></div>
+    <div class="online-alert" id="onlineAlert" role="status" aria-live="polite"></div>
     <div class="onboard" id="onboardTip"><span>도구가 두 줄로 모두 보여요. <b>자동 대국</b>으로 AI끼리 두는 모습을 지켜보고, <b>복기 분석</b>으로 최근 수를 되짚어 보세요.</span><button id="onboardClose" type="button">확인</button></div>
     <div class="auto-bar hidden" id="autoBar">
       <div class="seg" id="autoSpeed" role="group" aria-label="관전 속도">
@@ -752,16 +759,16 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 <noscript><div style="padding:24px;font:15px/1.7 system-ui,sans-serif;text-align:center">이 게임은 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜고 새로고침해 주세요.</div></noscript>
 
 <script>window.__BG_API = 'https://board-games-api.boardgames-lobby.workers.dev';</script>
-<script src="sfx.min.js?v=20261216j"></script>
-<script src="engine-omok.min.js?v=20261216j"></script>
-<script src="engine-chess.min.js?v=20261216j"></script>
-<script src="engine-janggi.min.js?v=20261216j"></script>
-<script src="engine-go.min.js?v=20261216j"></script>
-<script src="online.min.js?v=20261216j"></script>
-<script src="i18n.min.js?v=20261216j"></script>
-<script src="app.min.js?v=20261216j"></script>
-<script src="features.min.js?v=20261216j"></script>
-<script src="tetris.min.js?v=20261216j"></script>
+<script src="sfx.min.js?v=20261216k"></script>
+<script src="engine-omok.min.js?v=20261216k"></script>
+<script src="engine-chess.min.js?v=20261216k"></script>
+<script src="engine-janggi.min.js?v=20261216k"></script>
+<script src="engine-go.min.js?v=20261216k"></script>
+<script src="online.min.js?v=20261216k"></script>
+<script src="i18n.min.js?v=20261216k"></script>
+<script src="app.min.js?v=20261216k"></script>
+<script src="features.min.js?v=20261216k"></script>
+<script src="tetris.min.js?v=20261216k"></script>
 <script>
 /* 스크립트가 로드되지 않았을 때(구형 웹뷰·차단 등) 빈 화면 대신 안내를 띄운다 */
 setTimeout(function () {
