@@ -158,13 +158,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 .ai-line{margin:2px 0 0;font-size:12.5px;line-height:1.35;color:var(--ink);min-height:17px}
 .thinking-dots::after{content:'···';animation:dots 1.2s infinite}
 @keyframes dots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}
-.gtools{display:flex;align-items:center;gap:6px;padding:2px 0 8px;overflow:hidden}
+.gtools{display:flex;align-items:center;gap:6px;padding:2px 0 8px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gtools::-webkit-scrollbar{display:none}
 .gtools .seg{flex:none}
 .gtools .seg button{padding:7px 10px;font-size:12px}
 .chip-btn{font-size:11.5px;padding:8px 11px;border-radius:999px;border:1px solid var(--line);
   background:var(--panel);color:var(--ink2);white-space:nowrap}
 .chip-btn.on{background:var(--jade-soft);border-color:transparent;color:var(--jade);font-weight:600}
 .chip-btn:disabled{opacity:.45}
+.chip-btn.watch{border-color:rgba(168,132,44,.5);color:var(--gold);font-weight:600}
+.chip-btn.watch.on{background:var(--gold);border-color:transparent;color:#fff}
+@media (prefers-color-scheme: dark){.chip-btn.watch.on{color:#17120a}}
 .boardwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0}
 canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18);touch-action:manipulation}
 .statusline{display:flex;align-items:center;gap:8px;padding:6px 2px 2px;min-height:26px;overflow:hidden}
@@ -173,6 +178,8 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
   text-overflow:ellipsis;white-space:nowrap;opacity:0;transition:opacity .2s}
 .badge.show{opacity:1}
 .badge.rule{color:var(--jade)}
+.badge.auto{flex:none;max-width:none;opacity:1;color:var(--jade);background:var(--jade-soft);
+  padding:3px 8px;border-radius:999px;font-weight:600;font-size:11px}
 .gbar{display:flex;gap:8px;padding:8px 0 calc(10px + env(safe-area-inset-bottom))}
 .bar-btn{flex:1;height:44px;border-radius:13px;background:var(--panel);border:1px solid var(--line);
   font-size:13px;color:var(--ink);font-weight:500}
@@ -220,6 +227,31 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .score-row:last-of-type{border-bottom:0}
 .score-row b{font-family:var(--font-n);font-size:17px;letter-spacing:.5px}
 .score-row .win{color:var(--accent)}
+/* ---------- 자동 대국·복기 분석·의견 ---------- */
+.auto-note{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--jade-soft);
+  color:var(--jade);font-size:12.5px;font-weight:600;line-height:1.5}
+.review-btn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;
+  margin:0 0 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--ink);text-decoration:none}
+.review-btn:active{background:var(--panel)}
+.review-btn.link{background:var(--jade-soft);border-color:transparent;color:var(--jade)}
+.fb-row{display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 0;
+  padding:12px 14px;border-radius:12px;background:var(--jade-soft);color:var(--jade);
+  font-size:13px;font-weight:600;text-decoration:none}
+.fb-row:active{filter:brightness(.96)}
+.fb-row span{font-weight:400;font-size:11.5px;opacity:.85}
+.rev-block{margin:0 0 12px;padding:12px 13px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.rev-h{font-size:11.5px;color:var(--ink3);letter-spacing:.3px;margin-bottom:7px;font-weight:600}
+.rev-p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+.rev-p .rev-sub{color:var(--ink3);font-size:12px}
+.rev-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.rev-list li{display:flex;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink2);min-width:0}
+.rev-list b{color:var(--ink);font-weight:600}
+.rev-tag{flex:none;width:16px;text-align:center;font-family:var(--font-n);font-weight:600}
+.rev-warn{color:var(--accent)}
+.rev-good{color:var(--jade)}
+.rev-alt{color:var(--jade)}
+.rev-foot{margin:0 0 14px;font-size:11.5px;color:var(--ink3);line-height:1.6}
 @media (max-width:360px){
   .gtools .seg button{padding:6px 8px;font-size:11px}
   .chip-btn{padding:7px 9px;font-size:11px}
@@ -284,7 +316,9 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
         <div class="switch" id="swSound"></div>
       </div>
       <div class="web-note"><b>처음이라면 코치 모드 ON</b> — 매 수마다 규칙과 추천 자리를 한 줄로 알려줘요.</div>
+      <div class="web-note"><b>혼자 배우기</b> — 대국 화면의 <b>자동 대국</b>을 누르면 어려움 난이도 AI 두 대가 번갈아 두는 걸 지켜볼 수 있어요(그 판은 점수·전적에 반영되지 않습니다). <b>복기 분석</b>은 지금 국면과 최근 수를 엔진이 바로 짚어 줘요.</div>
       <div class="hint-txt">플레이어는 오목·바둑에서 흑, 장기에서 초(빨강), 체스에서 백을 잡아요. 나머지 색은 AI가 잡아요.</div>
+      <a class="fb-row" href="https://docs.google.com/forms/d/e/1FAIpQLSdq-HOfbdeI1uzef_BKCJint2mDgEQq8cDLzB0K4GX5zeD4pA/viewform" target="_blank" rel="noopener">💬 의견 보내기 <span>익명 · 1분</span></a>
       <div class="web-foot">
         <span>무료 공개 테스트 · 설치 없이 브라우저에서</span>
         <span class="wf-r">&copy; 2026 Board Games</span>
@@ -322,6 +356,8 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       </div>
       <button class="chip-btn" id="btnCoach">코치</button>
       <button class="chip-btn" id="btnHint">힌트</button>
+      <button class="chip-btn watch" id="btnAuto">자동 대국</button>
+      <button class="chip-btn" id="btnReview">복기 분석</button>
     </div>
     <div class="boardwrap" id="boardwrap">
       <canvas id="board"></canvas>
@@ -330,6 +366,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
     <div class="statusline">
       <span class="turn-text" id="turnText">—</span>
       <span class="badge" id="eventBadge"></span>
+      <span class="badge auto hidden" id="autoBadge">관전 · 점수/전적 미반영</span>
     </div>
     <div class="gbar" id="gbar">
       <button class="bar-btn" id="btnUndo">무르기</button>
