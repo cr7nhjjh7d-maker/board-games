@@ -498,6 +498,24 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .icon-btn.on{background:var(--jade-soft);border-color:transparent;color:var(--jade)}
 .boot-err{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;
   background:rgba(25,20,14,.94);color:#fff;padding:12px 14px;border-radius:12px;font-size:12.5px;line-height:1.5;text-align:center}
+
+/* ---------- 터치 타깃 보강 (모바일 390×844 · 최소 44px) ---------- */
+.seg button{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}
+.lang-seg button{padding-left:6px;padding-right:6px;font-size:10px}
+.chip-btn{min-height:44px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
+.icon-btn{width:44px;height:44px}
+.diffbar .lock-btn,.gtools .lock-btn{width:44px;height:44px}
+.fav-star{width:44px;height:44px;top:6px;right:6px;font-size:15px}
+.onboard button{min-height:44px;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center}
+.opt{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 13px}
+.online-btn{height:44px}
+.online-input{height:44px}
+.online-check{min-height:44px}
+.replay-ctl .rb{height:44px}
+.tet-btn{min-height:44px}
+.tet-btn.hold{height:44px}
+.mk-chip{min-height:44px;display:inline-flex;align-items:center;padding:0 12px}
+.arc-item{min-height:44px}
 </style>
 </head>
 <body>
@@ -734,16 +752,16 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 <noscript><div style="padding:24px;font:15px/1.7 system-ui,sans-serif;text-align:center">이 게임은 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜고 새로고침해 주세요.</div></noscript>
 
 <script>window.__BG_API = 'https://board-games-api.boardgames-lobby.workers.dev';</script>
-<script src="sfx.min.js?v=20261216i"></script>
-<script src="engine-omok.min.js?v=20261216i"></script>
-<script src="engine-chess.min.js?v=20261216i"></script>
-<script src="engine-janggi.min.js?v=20261216i"></script>
-<script src="engine-go.min.js?v=20261216i"></script>
-<script src="online.min.js?v=20261216i"></script>
-<script src="i18n.min.js?v=20261216i"></script>
-<script src="app.min.js?v=20261216i"></script>
-<script src="features.min.js?v=20261216i"></script>
-<script src="tetris.min.js?v=20261216i"></script>
+<script src="sfx.min.js?v=20261216j"></script>
+<script src="engine-omok.min.js?v=20261216j"></script>
+<script src="engine-chess.min.js?v=20261216j"></script>
+<script src="engine-janggi.min.js?v=20261216j"></script>
+<script src="engine-go.min.js?v=20261216j"></script>
+<script src="online.min.js?v=20261216j"></script>
+<script src="i18n.min.js?v=20261216j"></script>
+<script src="app.min.js?v=20261216j"></script>
+<script src="features.min.js?v=20261216j"></script>
+<script src="tetris.min.js?v=20261216j"></script>
 <script>
 /* 스크립트가 로드되지 않았을 때(구형 웹뷰·차단 등) 빈 화면 대신 안내를 띄운다 */
 setTimeout(function () {
