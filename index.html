@@ -2,18 +2,15 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://board-games-api.boardgames-lobby.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'self' https://docs.google.com;">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2ece1">
-<meta name="description" content="오목·장기·체스·바둑을 설치 없이 브라우저에서 AI와 바로 두는 무료 보드게임. 코치 모드로 규칙과 추천 자리를 한 줄씩 배우며 둘 수 있어요.">
+<meta name="description" content="오목·장기·체스·바둑·테트리스를 설치 없이 브라우저에서 AI와 바로 즐기는 무료 보드게임. 코치 모드로 규칙과 추천 자리를 한 줄씩 배우며 즐길 수 있어요.">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c79a5a'/%3E%3Cline x1='8' y1='8' x2='24' y2='24' stroke='%235a3d1a' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231d1a16'/%3E%3C/svg%3E">
-<title>보드게임 한 판 — 오목·장기·체스·바둑</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- 제목·숫자 전용 폰트. 로드되지 않아도 시스템 폰트로 정상 표시된다 -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600&family=Jua&display=swap">
+<title>보드게임 한 판 — 오목·장기·체스·바둑·테트리스</title>
 <style>
 :root{
   --bg:#f2ece1; --bg2:#e9e0d0; --panel:#fbf8f1; --panel2:#f6f0e4;
@@ -53,6 +50,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 /* ---------- HOME ---------- */
 .home{overflow-y:auto;padding:calc(env(safe-area-inset-top) + 6px) 18px calc(24px + env(safe-area-inset-bottom))}
 .brand{display:flex;align-items:center;gap:10px;margin-top:12px}
+.brand>div:first-of-type{min-width:0}
+.lang-seg{margin-left:auto;flex:none}
+.lang-seg button{padding:6px 8px;font-size:11px;white-space:nowrap}
+@media (max-width:370px){.brand h1{font-size:21px}.lang-seg button{padding:5px 6px;font-size:10px}}
 .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
   background:linear-gradient(150deg,var(--wood1),var(--wood3));color:#fff;font-size:20px;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.25), 0 4px 12px rgba(120,80,30,.25)}
@@ -110,7 +111,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 .stat-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;
   color:var(--ink3);margin-bottom:8px;letter-spacing:.2px}
 .stat-head .stat-trophy{color:var(--gold);font-weight:600}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .stat-cell{text-align:center;min-width:0}
 .sc-name{font-size:11px;color:var(--ink2)}
 .sc-rate{font-family:var(--font-n);font-size:17px;letter-spacing:.4px;color:var(--ink);line-height:1.25}
@@ -369,6 +370,117 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
   .chip-btn{padding:7px 9px;font-size:11px}
   .card-art{height:92px}
 }
+/* ---------- ⭐ 즐겨찾기 · 나만의 시작 화면 ---------- */
+.fav-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.fav-tabs{flex:none}
+.fav-tabs button{padding:7px 11px;font-size:12px}
+.fav-tools{display:flex;align-items:center;gap:6px;flex:none}
+.fav-tools .chip-btn.on{background:var(--gold);border-color:transparent;color:#fff}
+.fav-note{margin:0 0 12px;padding:9px 12px;border-radius:11px;background:var(--jade-soft);color:var(--jade);font-size:12px;line-height:1.55}
+.fav-note b{font-weight:700}
+.fav-pin{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 13px;margin:0 0 12px}
+.fav-pin .fp-txt{font-size:12.5px;font-weight:600}
+.fav-pin .fp-sub{font-size:11px;color:var(--ink3);margin-top:2px}
+.cards .card:last-child:nth-child(odd){grid-column:1 / -1}
+.card{cursor:pointer}
+.fav-star{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(22,16,10,.5);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:17px;line-height:1;z-index:2;
+  text-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .12s, background .15s}
+.fav-star:active{transform:scale(.9)}
+.fav-star.on{background:var(--gold);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(168,132,44,.35)}
+.card.editing{outline:2px solid var(--line2)}
+.card.editing.fav{outline:2px solid var(--gold)}
+.fav-flag{padding:0 13px 12px;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.card.editing.fav .fav-flag{color:var(--gold)}
+.cards.editing .card:active{transform:scale(.985)}
+.fav-empty{grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
+  background:var(--panel);border:1px dashed var(--line2);border-radius:var(--r);padding:26px 18px;box-shadow:var(--shadow)}
+.fav-empty .fe-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);font-size:22px;border:1px solid var(--line)}
+.fav-empty .fe-title{font-family:var(--font-d);font-size:17px;font-weight:400}
+.fav-empty .fe-sub{margin:0;font-size:12px;line-height:1.6;color:var(--ink2);max-width:270px}
+.fav-empty .fe-btn{margin-top:6px;height:42px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600}
+.fav-empty .fe-btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);margin-top:0}
+@media (max-width:390px){.stat-grid{gap:3px}.sc-rate{font-size:14px}.sc-name{font-size:10px}}
+
+/* ---------- 테트리스 ---------- */
+#screenGame.tetris-on .gtools, #screenGame.tetris-on .gbar,
+#screenGame.tetris-on #autoBar, #screenGame.tetris-on #onboardTip{display:none!important}
+#screenGame.tetris-on{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#screenGame.tetris-on .boardwrap{gap:10px;align-items:center;padding-top:2px}
+.board-stage{position:relative;display:inline-flex;flex:none;line-height:0}
+.board-stage canvas{touch-action:none}
+.tet-tools{display:flex;align-items:center;gap:6px;padding:0 0 8px;overflow-x:auto;scrollbar-width:none}
+.tet-tools::-webkit-scrollbar{display:none}
+.tet-tools .seg{flex:none}
+.tet-tools .seg button{padding:7px 11px;font-size:12px}
+.tet-tools .chip-btn{flex:none}
+.tet-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 8px}
+.tet-stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 4px;text-align:center;min-width:0}
+.tet-stat .ts-l{font-size:9.5px;color:var(--ink3);letter-spacing:.2px}
+.tet-stat .ts-v{font-family:var(--font-n);font-size:17px;letter-spacing:.4px;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tet-stat.best .ts-v{color:var(--gold)}
+.tet-strip{display:flex;align-items:center;justify-content:center;gap:5px;margin:0 0 8px}
+.tet-strip-item{width:40px;height:34px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.tet-strip-item.hold{border-color:rgba(168,132,44,.55);background:rgba(168,132,44,.10)}
+.tet-strip-item canvas{width:36px;height:28px;display:block;border-radius:4px;box-shadow:none}
+.tet-side{flex:none;display:flex;flex-direction:column;gap:6px;align-self:flex-start;padding-top:2px}
+.tet-side-l{width:72px}
+.tet-side-r{width:90px}
+.tet-mini{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:5px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tet-mini-label{font-family:var(--font-n);font-size:9.5px;letter-spacing:.6em;color:var(--ink3)}
+.tet-mini canvas{display:block;border-radius:4px;box-shadow:none}
+.tet-mini .tet-mini-hold{width:58px;height:44px}
+.tet-mini .tet-mini-next{width:58px;height:28px}
+.tet-ai-card{width:90px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px;display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.tet-ai-card.flash{animation:tetFlash .28s ease}
+@keyframes tetFlash{0%{border-color:var(--accent);box-shadow:0 0 0 1px rgba(178,59,48,.6),0 0 14px rgba(178,59,48,.45)}100%{border-color:var(--line);box-shadow:none}}
+.tet-ai-head{display:flex;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--jade)}
+.tet-ai-diff{text-align:center;font-size:9.5px;color:var(--ink3);line-height:1}
+.tet-ai-canvas{width:100%;aspect-ratio:1 / 2;height:auto;display:block;background:#080c12;border-radius:6px;box-shadow:none}
+.tet-ai-meta{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-n);font-size:10px;color:var(--ink2);padding:0 1px;min-height:12px}
+.tet-ai-inc{color:var(--accent);font-weight:600}
+.tet-incoming{position:absolute;top:5px;left:4px;display:flex;align-items:center;gap:1px;background:rgba(178,59,48,.22);
+  border:1px solid rgba(178,59,48,.65);color:var(--accent);border-radius:7px;padding:1px 5px;font-size:10px;font-weight:700;z-index:5;pointer-events:none;line-height:1.4}
+.tet-incoming.pulse{animation:tetPulse .42s ease}
+@keyframes tetPulse{0%{transform:scale(1)}35%{transform:scale(1.3)}100%{transform:scale(1)}}
+.boardwrap.shake{animation:tetShake .24s ease}
+@keyframes tetShake{0%{transform:translate(0,0)}18%{transform:translate(-3px,2px)}38%{transform:translate(3px,-2px)}58%{transform:translate(-2px,1px)}78%{transform:translate(2px,-1px)}100%{transform:translate(0,0)}}
+.tet-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:center;padding:6px 0 4px;flex:none}
+.tet-dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.tet-pad{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tet-btn{height:46px;border-radius:13px;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  font-size:17px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 3px 0 rgba(60,40,20,.14);touch-action:none;-webkit-user-select:none;user-select:none}
+.tet-btn span{font-size:9px;color:var(--ink3);font-weight:500;margin-top:1px}
+.tet-btn:active,.tet-btn.pressed{background:var(--panel2);transform:translateY(2px);box-shadow:0 1px 0 rgba(60,40,20,.14)}
+.tet-btn.rotate{background:var(--jade-soft);border-color:transparent;color:var(--jade)}
+.tet-btn.drop{background:var(--ink);border-color:transparent;color:var(--bg)}
+.tet-btn.hold{grid-column:span 2;height:34px;font-size:12px}
+.tet-keyhint{display:none;font-size:10.5px;color:var(--ink3);line-height:1.5;padding:0 2px 2px;text-align:center}
+@media (min-width:700px){#screenGame.tetris-on .tet-keyhint{display:block}}
+@media (max-width:360px){
+  .tet-side-l{width:62px}.tet-side-r{width:80px}
+  .tet-mini .tet-mini-hold{width:48px;height:38px}
+  .tet-mini .tet-mini-next{width:48px;height:24px}
+  .tet-btn{height:42px}
+  .tet-btn.hold{height:32px}
+}
+@media (prefers-reduced-motion: reduce){
+  .tet-ai-card.flash,.tet-incoming.pulse,.boardwrap.shake{animation:none!important}
+}
+.tet-pick-grid{display:flex;flex-direction:column;gap:8px;margin:4px 0 4px}
+.tet-pick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 14px;border-radius:14px;
+  background:var(--jade-soft);color:var(--jade);border:1px solid transparent;text-align:left}
+.tet-pick b{font-size:14.5px;font-weight:700}
+.tet-pick span{font-size:11.5px;opacity:.85}
+.tet-diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.tet-diff-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;border-radius:11px;
+  background:var(--panel2);border:1px solid var(--line);color:var(--ink2)}
+.tet-diff-btn b{font-size:13px;font-weight:700}
+.tet-diff-btn span{font-size:10px;color:var(--ink3)}
+.tet-diff-btn.on{border-color:var(--jade);background:var(--jade-soft);color:var(--jade)}
+.tet-diff-btn.on span{color:var(--jade)}
+
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
   background:rgba(25,20,14,.92);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;
   z-index:60;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
@@ -390,8 +502,31 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <div class="brand-mark">&#9823;&#65038;</div>
       <div>
         <h1>보드게임 한 판</h1>
-        <p>AI와 한 판 · 오목 · 장기 · 체스 · 바둑</p>
+        <p>AI와 한 판 · 오목 · 장기 · 체스 · 바둑 · 테트리스</p>
       </div>
+      <div class="seg lang-seg" id="langSeg" role="group" aria-label="언어" data-no-i18n>
+        <button type="button" id="langKo" data-lang="ko" class="on">한국어</button>
+        <button type="button" id="langEn" data-lang="en">English</button>
+        <button type="button" id="langJa" data-lang="ja">日本語</button>
+      </div>
+    </div>
+    <div class="fav-bar">
+      <div class="seg fav-tabs" id="favTabs" role="tablist" aria-label="시작 화면 선택">
+        <button type="button" id="favTabAll" role="tab" aria-selected="true">전체 게임</button>
+        <button type="button" id="favTabMine" role="tab" aria-selected="false">⭐ 내 시작 화면</button>
+      </div>
+      <div class="fav-tools">
+        <button type="button" class="chip-btn" id="btnFavEdit" aria-pressed="false">화면 편집</button>
+        <button type="button" class="chip-btn" id="btnFavReset">전체 초기화</button>
+      </div>
+    </div>
+    <div class="fav-note hidden" id="favNote"></div>
+    <div class="fav-pin" id="rowFavDefault" role="button" tabindex="0">
+      <div>
+        <div class="fp-txt">⭐ 내 시작 화면을 기본으로 열기</div>
+        <div class="fp-sub">앱을 열면 즐겨찾기한 게임만 먼저 보여 줘요</div>
+      </div>
+      <div class="switch" id="swFavDefault"></div>
     </div>
     <div class="diffbar">
       <span class="lbl">난이도</span>
@@ -437,6 +572,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <div class="web-note"><b>처음이라면 코치 모드 ON</b> — 매 수마다 규칙과 추천 자리를 한 줄로 알려줘요.</div>
       <div class="web-note"><b>혼자 배우기</b> — 대국 화면의 <b>자동 대국</b>을 누르면 어려움 난이도 AI 두 대가 번갈아 두는 걸 지켜볼 수 있어요(그 판은 점수·전적에 반영되지 않습니다). <b>복기 분석</b>은 지금 국면과 최근 수를 엔진이 바로 짚어 줘요.</div>
       <div class="hint-txt">플레이어는 오목·바둑에서 흑, 장기에서 초(빨강), 체스에서 백을 잡아요. 나머지 색은 AI가 잡아요.</div>
+      <div class="hint-txt">테트리스는 혼자 하기(클래식)와 AI 대전(초급·중급·고급)이 있어요. 모바일 버튼과 PC 키보드(← → · ↑ · Space · C)를 모두 지원해요.</div>
       <a class="fb-row" href="https://docs.google.com/forms/d/e/1FAIpQLSdq-HOfbdeI1uzef_BKCJint2mDgEQq8cDLzB0K4GX5zeD4pA/viewform" target="_blank" rel="noopener">💬 의견 보내기 <span>익명 · 1분</span></a>
       <div class="web-foot">
         <span>무료 공개 테스트 · 설치 없이 브라우저에서</span>
@@ -478,7 +614,30 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <button class="chip-btn" id="btnHint">힌트</button>
       <button class="chip-btn watch" id="btnAuto">자동 대국</button>
       <button class="chip-btn" id="btnReview">복기 분석</button>
+      <button class="chip-btn" id="btnAskAI" type="button">🤖 AI에게 묻기</button>
       <button class="chip-btn" id="btnTwoP" type="button" aria-pressed="false">2인 대전</button>
+    </div>
+    <div class="tet-tools hidden" id="tetTools">
+      <div class="seg hidden" id="tetDiff">
+        <button type="button" data-diff="easy">초급</button>
+        <button type="button" data-diff="normal">중급</button>
+        <button type="button" data-diff="hard">고급</button>
+      </div>
+      <button type="button" class="chip-btn" id="tetBtnPause">⏸ 일시정지</button>
+      <button type="button" class="chip-btn" id="tetBtnRestart">새 게임</button>
+      <button type="button" class="chip-btn" id="tetBtnAsk">🤖 AI에게 묻기</button>
+    </div>
+    <div class="tet-hud hidden" id="tetHud">
+      <div class="tet-stat"><div class="ts-l">점수</div><div class="ts-v" id="tetScore">0</div></div>
+      <div class="tet-stat"><div class="ts-l">레벨</div><div class="ts-v" id="tetLevel">1</div></div>
+      <div class="tet-stat"><div class="ts-l">줄</div><div class="ts-v" id="tetLines">0</div></div>
+      <div class="tet-stat best"><div class="ts-l" id="tetBestLabel">최고</div><div class="ts-v" id="tetBest">0</div></div>
+    </div>
+    <div class="tet-strip hidden" id="tetStrip">
+      <div class="tet-strip-item hold" title="보관"><canvas id="tetVHold" width="68" height="52"></canvas></div>
+      <div class="tet-strip-item" title="다음 블록"><canvas id="tetVN0" width="68" height="52"></canvas></div>
+      <div class="tet-strip-item" title="다음 블록"><canvas id="tetVN1" width="68" height="52"></canvas></div>
+      <div class="tet-strip-item" title="다음 블록"><canvas id="tetVN2" width="68" height="52"></canvas></div>
     </div>
     <div class="online-bar hidden" id="onlineBar"><button class="ob-code" id="obCode" type="button">방 —</button><span class="ob-opp" id="obOpp"></span><span class="ob-state" id="obState">—</span></div>
     <div class="onboard" id="onboardTip"><span>도구가 두 줄로 모두 보여요. <b>자동 대국</b>으로 AI끼리 두는 모습을 지켜보고, <b>복기 분석</b>으로 최근 수를 되짚어 보세요.</span><button id="onboardClose" type="button">확인</button></div>
@@ -492,9 +651,45 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <button type="button" class="chip-btn" id="btnDirect">직접 이어 두기</button>
     </div>
     <div class="boardwrap" id="boardwrap">
-      <canvas id="board"></canvas>
+      <aside class="tet-side tet-side-l hidden" id="tetSideL">
+        <div class="tet-mini">
+          <div class="tet-mini-label">HOLD</div>
+          <canvas class="tet-mini-hold" id="tetHold" width="116" height="88"></canvas>
+        </div>
+        <div class="tet-mini">
+          <div class="tet-mini-label">NEXT</div>
+          <canvas class="tet-mini-next" id="tetNext0" width="116" height="56"></canvas>
+          <canvas class="tet-mini-next" id="tetNext1" width="116" height="56"></canvas>
+          <canvas class="tet-mini-next" id="tetNext2" width="116" height="56"></canvas>
+        </div>
+      </aside>
+      <div class="board-stage" id="boardStage">
+        <canvas id="board"></canvas>
+        <div class="tet-incoming hidden" id="tetIncoming">▼<b id="tetIncomingCount">1</b></div>
+      </div>
+      <aside class="tet-side tet-side-r hidden" id="tetSideR">
+        <div class="tet-ai-card" id="tetAiCard">
+          <div class="tet-ai-head"><span>🥒</span><span>AI</span></div>
+          <div class="tet-ai-diff" id="tetAiDiff">중급</div>
+          <canvas class="tet-ai-canvas" id="tetAiBoard" width="108" height="216"></canvas>
+          <div class="tet-ai-meta"><span id="tetAiScore">0</span><span class="tet-ai-inc hidden" id="tetAiInc">+0</span></div>
+        </div>
+      </aside>
       <div class="coach-chip" id="coachChip"><span class="k" id="coachK">TIP</span><span id="coachText"></span></div>
     </div>
+    <div class="tet-ctrl hidden" id="tetCtrl">
+      <div class="tet-dpad">
+        <button type="button" class="tet-btn" id="tetBtnLeft">◀<span>왼쪽</span></button>
+        <button type="button" class="tet-btn" id="tetBtnDown">▼<span>내리기</span></button>
+        <button type="button" class="tet-btn" id="tetBtnRight">▶<span>오른쪽</span></button>
+      </div>
+      <div class="tet-pad">
+        <button type="button" class="tet-btn rotate" id="tetBtnRotate">↻<span>회전</span></button>
+        <button type="button" class="tet-btn drop" id="tetBtnDrop">⤓<span>한번에</span></button>
+        <button type="button" class="tet-btn hold" id="tetBtnHold">보관 (HOLD)</button>
+      </div>
+    </div>
+    <div class="tet-keyhint hidden" id="tetKeyHint">PC 키보드: ← → 이동 · ↓ 소프트드롭 · ↑/X 회전 · Z 반대 회전 · Space 한번에 · C/Shift 보관 · P 일시정지</div>
     <div class="statusline">
       <span class="turn-text" id="turnText">—</span>
       <span class="badge" id="eventBadge"></span>
@@ -538,7 +733,9 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 <script src="engine-janggi.min.js"></script>
 <script src="engine-go.min.js"></script>
 <script src="online.min.js"></script>
+<script src="i18n.min.js"></script>
 <script src="app.min.js"></script>
 <script src="features.min.js"></script>
+<script src="tetris.min.js"></script>
 </body>
 </html>
