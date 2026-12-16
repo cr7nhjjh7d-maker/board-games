@@ -126,6 +126,24 @@
       if (topBtn.style) topBtn.style.bottom = 'calc(' + off + 'px + env(safe-area-inset-bottom))';
     });
   }
+  /* 시트·모달이 열려 있으면 화면을 덮으므로 TOP 을 숨긴다(버튼을 가리지 않게) */
+  var overlayShown = false;
+  function refreshOverlay() {
+    var els = safe(function () { return D.querySelectorAll('[class*="sheet"],[class*="modal"],[class*="Modal"],[class*="overlay"]'); }, null);
+    overlayShown = false;
+    if (!els || !els.length) return;
+    var vw = safe(function () { return window.innerWidth || 390; }, 390);
+    var vh = safe(function () { return window.innerHeight || 844; }, 844);
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var r = safe(function () { return el.getBoundingClientRect(); }, null);
+      if (!r || r.width < vw * 0.85 || r.height < vh * 0.5) continue;
+      var cs = safe(function () { return getComputedStyle(el); }, null);
+      if (!cs || cs.visibility === 'hidden' || Number(cs.opacity) < 0.05) continue;
+      overlayShown = true;
+      return;
+    }
+  }
   function syncTop() {
     if (!topBtn) return;
     var y = 0;
@@ -135,7 +153,7 @@
     } else {
       y = safe(function () { return window.pageYOffset || root.scrollTop || 0; }, 0);
     }
-    var on = y > SCROLLED;
+    var on = y > SCROLLED && !overlayShown;
     if (on) topBtn.classList.add('show'); else topBtn.classList.remove('show');
     if (on) placeTop();
   }
@@ -170,6 +188,7 @@
   window.__PM = PM;
 
   function boot() {
+    refreshOverlay();
     buildThemeBtn();
     buildTopBtn();
     renderBadge();
@@ -182,8 +201,11 @@
         }).observe(root, { attributes: true, attributeFilter: ['lang'] });
       });
     }
-    safe(function () { D.addEventListener('visibilitychange', function () { if (!D.hidden) renderBadge(); }); });
+    safe(function () { D.addEventListener('visibilitychange', function () { if (!D.hidden) { refreshOverlay(); renderBadge(); syncTop(); } }); });
     /* 언어 버튼을 누르면 앱이 문서를 다시 그린다. 조금 뒤에 배지·버튼 이름을 그 언어로 다시 쓴다. */
+    safe(function () {
+      D.addEventListener('click', function () { setTimeout(function () { refreshOverlay(); syncTop(); }, 240); }, true);
+    });
     safe(function () {
       D.addEventListener('click', function (e) {
         var el = e && e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
@@ -195,29 +217,29 @@
 
   /* 배지 값: 앱마다 다른 실제 저장 기록 */
   function BADGE(L) {
-        var GAMES = ['omok', 'chess', 'janggi', 'go', 'tetris'];
-        var games = 0, wins = 0, streak = 0, i;
-        function num2(v) { v = Number(v); return (isFinite(v) && v > 0 && v <= 100000) ? Math.floor(v) : 0; }
-        for (i = 0; i < GAMES.length; i++) {
-          var rec = null, st = null;
-          try { rec = JSON.parse(localStorage.getItem('bg.rec.' + GAMES[i]) || 'null'); } catch (e) { rec = null; }
-          if (rec && typeof rec === 'object') {
-            var w = num2(rec.w), l = num2(rec.l), d = num2(rec.d);
-            wins += w; games += w + l + d;
-          }
-          try { st = JSON.parse(localStorage.getItem('bg.streak.' + GAMES[i]) || 'null'); } catch (e) { st = null; }
-          if (st && st.k === 'w') streak = Math.max(streak, num2(st.n));
-        }
-        if (!games) {
-          if (L === 'en') return '🏆 Your records will show here after your first game';
-          if (L === 'ja') return '🏆 初対局をするとここに記録がたまります';
-          if (L === 'zh') return '🏆 下完第一局后，这里会显示记录';
-          return '🏆 첫 대국을 두면 여기에 기록이 쌓여요';
-        }
-        if (L === 'en') return '🏆 ' + games + ' games · ' + wins + ' wins' + (streak ? ' · ' + streak + '-win streak' : '');
-        if (L === 'ja') return '🏆 累計' + games + '局 · ' + wins + '勝' + (streak ? ' · 現在' + streak + '連勝' : '');
-        if (L === 'zh') return '🏆 累计' + games + '局 · ' + wins + '胜' + (streak ? ' · 当前' + streak + '连胜' : '');
-        return '🏆 누적 ' + games + '국 · ' + wins + '승' + (streak ? ' · 현재 ' + streak + '연승' : '');
+            var GAMES = ['omok', 'chess', 'janggi', 'go', 'tetris'];
+            var games = 0, wins = 0, streak = 0, i;
+            function num2(v) { v = Number(v); return (isFinite(v) && v > 0 && v <= 100000) ? Math.floor(v) : 0; }
+            for (i = 0; i < GAMES.length; i++) {
+              var rec = null, st = null;
+              try { rec = JSON.parse(localStorage.getItem('bg.rec.' + GAMES[i]) || 'null'); } catch (e) { rec = null; }
+              if (rec && typeof rec === 'object') {
+                var w = num2(rec.w), l = num2(rec.l), d = num2(rec.d);
+                wins += w; games += w + l + d;
+              }
+              try { st = JSON.parse(localStorage.getItem('bg.streak.' + GAMES[i]) || 'null'); } catch (e) { st = null; }
+              if (st && st.k === 'w') streak = Math.max(streak, num2(st.n));
+            }
+            if (!games) {
+              if (L === 'en') return '🏆 Your records will show here after your first game';
+              if (L === 'ja') return '🏆 初対局をするとここに記録がたまります';
+              if (L === 'zh') return '🏆 下完第一局后，这里会显示记录';
+              return '🏆 첫 대국을 두면 여기에 기록이 쌓여요';
+            }
+            if (L === 'en') return '🏆 ' + games + ' games · ' + wins + ' wins' + (streak ? ' · ' + streak + '-win streak' : '');
+            if (L === 'ja') return '🏆 累計' + games + '局 · ' + wins + '勝' + (streak ? ' · 現在' + streak + '連勝' : '');
+            if (L === 'zh') return '🏆 累计' + games + '局 · ' + wins + '胜' + (streak ? ' · 当前' + streak + '连胜' : '');
+            return '🏆 누적 ' + games + '국 · ' + wins + '승' + (streak ? ' · 현재 ' + streak + '연승' : '');
   }
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
