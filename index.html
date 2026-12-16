@@ -684,6 +684,50 @@ html[data-pad="tight"] .home-foot{gap:8px}
   transition:opacity .45s ease, transform .45s ease;pointer-events:none!important;user-select:none}
 .night-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .night-toast.out{opacity:0;transform:translateX(-50%) translateY(-6px)}
+
+/* ---------- 💡 승부 갈림길 복기 · 보드 미리보기 도크 ---------- */
+.tp-slot{margin:0 0 4px}
+.tp-loading{margin:0 0 12px;padding:11px 13px;border-radius:14px;background:var(--panel2);border:1px dashed var(--line2);
+  font-size:12.5px;color:var(--ink2)}
+.tp-title-row{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);margin:0 0 3px}
+.tp-title-row b{font-family:var(--font-d);font-weight:400;font-size:17px}
+.tp-sub{margin:0 0 10px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.tp-card{position:relative;margin:0 0 10px;padding:12px 13px;border-radius:16px;background:var(--panel2);
+  border:1px solid var(--line);cursor:pointer}
+.tp-card:active{filter:brightness(.98)}
+.tp-head{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.tp-rank{font-size:11px;font-weight:700;color:#fff;background:var(--jade);padding:3px 8px;border-radius:999px}
+.tp-card[data-tp="0"] .tp-rank{background:var(--accent)}
+.tp-turn{font-size:12px;font-weight:700;color:var(--ink)}
+.tp-loss{margin-left:auto;font-size:11px;color:var(--accent);font-weight:600}
+.tp-moves{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;color:var(--ink2)}
+.tp-mv{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:9px;background:var(--panel);border:1px solid var(--line)}
+.tp-mv b{font-family:var(--font-n);font-size:14px;letter-spacing:.4px;color:var(--ink)}
+.tp-mv-a b{text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
+.tp-sep{color:var(--ink3);font-size:12px}
+.tp-dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+.tp-dot-a{background:#d64535}
+.tp-dot-b{background:#d9a02a;box-shadow:0 0 0 2px rgba(217,160,42,.28)}
+.tp-why{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+.tp-sent{display:block}
+.tp-sent+.tp-sent{margin-top:2px;color:var(--ink2)}
+.tp-btns{display:flex;gap:8px}
+.tp-btn{flex:1;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.tp-btn.primary{background:var(--ink);color:var(--bg);border-color:transparent}
+.tp-btn:active{transform:scale(.985)}
+.tet-tip{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);
+  font-size:12.5px;line-height:1.55;color:var(--ink)}
+.tp-dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);
+  z-index:48;width:min(600px,calc(100% - 16px));padding:10px 12px;border-radius:16px;background:var(--panel);
+  border:1px solid var(--line2);box-shadow:0 12px 30px rgba(20,14,8,.28);display:flex;flex-direction:column;gap:8px}
+.tp-dock-info{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ink2)}
+.tp-dock-btns{display:flex;gap:8px}
+.tp-dock-btns button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);
+  font-size:12.5px;font-weight:600;color:var(--ink);padding:6px 8px}
+.tp-dock-btns button.primary{background:var(--jade);color:#fff;border-color:transparent}
+html[data-theme="dark"] .tp-dock-btns button.primary{color:#0e1512}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .tp-dock-btns button.primary{color:#0e1512}}
 </style>
 </head>
 <body>
@@ -944,20 +988,31 @@ html[data-pad="tight"] .home-foot{gap:8px}
 </div>
 <div class="sheet-wrap hidden" id="sheetWrap"><div class="sheet" id="sheet"></div></div>
 <div class="toast hidden" id="toast"></div>
+<div class="tp-dock hidden" id="tpDock" role="dialog" aria-label="승부 갈림길 미리보기">
+  <div class="tp-dock-info">
+    <span class="tp-mv tp-mv-a"><i class="tp-dot tp-dot-a"></i>실제로 둔 수 <b id="tpDockAct"></b></span>
+    <span class="tp-sep">→</span>
+    <span class="tp-mv tp-mv-b"><i class="tp-dot tp-dot-b"></i>추천 수 <b id="tpDockBest"></b></span>
+  </div>
+  <div class="tp-dock-btns">
+    <button type="button" id="tpDockBack">카드로 돌아가기</button>
+    <button type="button" class="primary" id="tpDockRedo">↩️ 이 수부터 다시 두기</button>
+  </div>
+</div>
 <div class="night-toast hidden" id="nightToast" role="status" aria-live="polite"></div>
 <noscript><div style="padding:24px;font:15px/1.7 system-ui,sans-serif;text-align:center">이 게임은 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜고 새로고침해 주세요.</div></noscript>
 
 <script>window.__BG_API = 'https://board-games-api.boardgames-lobby.workers.dev';</script>
-<script src="sfx.min.js?v=20261217c"></script>
-<script src="engine-omok.min.js?v=20261217c"></script>
-<script src="engine-chess.min.js?v=20261217c"></script>
-<script src="engine-janggi.min.js?v=20261217c"></script>
-<script src="engine-go.min.js?v=20261217c"></script>
-<script src="online.min.js?v=20261217c"></script>
-<script src="i18n.min.js?v=20261217c"></script>
-<script src="app.min.js?v=20261217c"></script>
-<script src="features.min.js?v=20261217c"></script>
-<script src="tetris.min.js?v=20261217c"></script>
+<script src="sfx.min.js?v=20261217d"></script>
+<script src="engine-omok.min.js?v=20261217d"></script>
+<script src="engine-chess.min.js?v=20261217d"></script>
+<script src="engine-janggi.min.js?v=20261217d"></script>
+<script src="engine-go.min.js?v=20261217d"></script>
+<script src="online.min.js?v=20261217d"></script>
+<script src="i18n.min.js?v=20261217d"></script>
+<script src="app.min.js?v=20261217d"></script>
+<script src="features.min.js?v=20261217d"></script>
+<script src="tetris.min.js?v=20261217d"></script>
 <script>
 /* 스크립트가 로드되지 않았을 때(구형 웹뷰·차단 등) 빈 화면 대신 안내를 띄운다 */
 setTimeout(function () {
@@ -971,7 +1026,7 @@ setTimeout(function () {
   } catch (e) { }
 }, 3000);
 </script>
-<script src="polish.js?v=20261217c"></script>
-<script src="pwa.js?v=20261217c"></script>
+<script src="polish.js?v=20261217d"></script>
+<script src="pwa.js?v=20261217d"></script>
 </body>
 </html>
