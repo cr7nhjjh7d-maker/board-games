@@ -3,7 +3,7 @@
    외부 요청 0 · 개인정보 0 · 동작 감지만 하고 아무것도 전송하지 않는다. */
 (function () {
   'use strict';
-  var CFG = {"id": "board-games", "theme": "#c79a5a"};
+  var CFG = {"id": "board-games", "theme": "#B45309", "chip": {"bg": "#2C221E", "fg": "#F7F2E8", "goBg": "#F59E0B", "goFg": "#2C221E"}, "chipMount": "#screenHome"};
   if (!CFG) return;
   var STR = {
     ko: { install: '📲 앱으로 설치', ios: '공유(□↑) → 홈 화면에 추가로 앱처럼 써요', inapp: '카톡 등 인앱 브라우저예요 · 사파리/크롬으로 열기: 우측 상단 ⋯ 메뉴', close: '닫기', copy: '링크 복사', copied: '복사됨', copyFail: '주소창의 링크를 복사해 사파리/크롬에 붙여넣어 주세요' },
@@ -48,7 +48,8 @@
   var deferred = null;
   var chipEl = null;
 
-  function closeChip() { safe(function () { store('pwa.chip.dismiss', '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
+  function dismissKey() { return 'pwa.chip.dismiss.' + ((CFG && CFG.id) || 'site'); }
+  function closeChip() { safe(function () { store(dismissKey(), '1'); if (chipEl && chipEl.parentNode) chipEl.parentNode.removeChild(chipEl); chipEl = null; }); }
 
   function copyLink(btn) {
     var url = '';
@@ -72,11 +73,12 @@
       if (!st) {
         st = document.createElement('style');
         st.setAttribute('id', 'pwaChipStyle');
-        st.textContent = '#pwaChip{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:520px;margin:0 auto;padding:8px 8px 8px 14px;border-radius:16px;background:#17191f;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);font:600 14px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
+        var cb = (CFG && CFG.chip) || {};
+        st.textContent = '#pwaChip{position:relative;display:flex;align-items:center;gap:8px;width:calc(100% - 20px);max-width:520px;margin:8px auto 0;padding:6px 6px 6px 14px;border-radius:14px;background:' + (cb.bg || '#17191f') + ';color:' + (cb.fg || '#fff') + ';border:1px solid ' + (cb.bd || 'rgba(255,255,255,.16)') + ';box-shadow:0 4px 14px rgba(0,0,0,.14);font:600 13.5px/1.35 system-ui,-apple-system,sans-serif;box-sizing:border-box}' +
           '#pwaChip .pwa-tx{flex:1;min-width:0;word-break:keep-all}' +
           '#pwaChip button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;font:700 14px/1.2 inherit;cursor:pointer}' +
-          '#pwaChip .pwa-go{background:#ffd54a;color:#17191f;white-space:nowrap}' +
-          '#pwaChip .pwa-x{background:transparent;color:#fff;padding:0;font-size:18px}';
+          '#pwaChip .pwa-go{background:' + (cb.goBg || '#ffd54a') + ';color:' + (cb.goFg || '#17191f') + ';white-space:nowrap}' +
+          '#pwaChip .pwa-x{background:transparent;color:' + (cb.fg || '#fff') + ';padding:0;font-size:18px}';
         (document.head || document.documentElement || document.body).appendChild(st);
       }
       chipEl = document.createElement('div');
@@ -103,7 +105,11 @@
       x.setAttribute('type', 'button'); x.setAttribute('class', 'pwa-x'); x.setAttribute('aria-label', S('close')); x.textContent = '✕';
       x.addEventListener('click', closeChip);
       chipEl.appendChild(x);
-      document.body.appendChild(chipEl);
+      /* 하단 고정 대신 본문 맨 위 인플로우 배너 — 어떤 하단 버튼·내비도 가리지 않는다.
+         고정 레이아웃 사이트는 CFG.chipMount(예: #screenHome) 안에 넣어 흐름을 밀어낸다. */
+      var host = document.body;
+      if (CFG && CFG.chipMount) { try { var mh = document.querySelector(CFG.chipMount); if (mh) host = mh; } catch (eH) {} }
+      if (host.firstChild) host.insertBefore(chipEl, host.firstChild); else host.appendChild(chipEl);
     });
   }
 
@@ -111,7 +117,7 @@
     safe(registerSW);
     if (!document || !document.body) return;
     if (isStandalone()) return;
-    if (store('pwa.chip.dismiss') === '1') return;
+    if (store(dismissKey()) === '1') return;
     var u = ua();
     var inapp = /KAKAOTALK|FBAN|FBAV|Instagram|Line\/|NAVER\(inapp|DaumApps|Snapchat|TikTok|MicroMessenger/i.test(u);
     if (inapp) { mountChip('inapp'); return; }
@@ -122,7 +128,7 @@
       window.addEventListener('beforeinstallprompt', function (ev) {
         try { ev.preventDefault(); } catch (e) {}
         deferred = ev;
-        if (store('pwa.chip.dismiss') === '1' || isStandalone()) return;
+        if (store(dismissKey()) === '1' || isStandalone()) return;
         mountChip('install', function () {
           safe(function () {
             if (!deferred) return;

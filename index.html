@@ -23,7 +23,7 @@
 <!--PWA-HEAD-END-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://board-games-api.boardgames-lobby.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'self' https://docs.google.com; manifest-src 'self'; worker-src 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f2ece1">
+<meta name="theme-color" content="#F7F2E8">
 <meta name="description" content="오목·장기·체스·바둑·테트리스를 설치 없이 브라우저에서 AI와 바로 즐기는 무료 보드게임. 코치 모드로 규칙과 추천 자리를 한 줄씩 배우며 즐길 수 있어요.">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,12 +32,14 @@
 <title>보드게임 한 판 — 오목·장기·체스·바둑·테트리스</title>
 <style>
 :root{
-  --bg:#f2ece1; --bg2:#e9e0d0; --panel:#fbf8f1; --panel2:#f6f0e4;
-  --ink:#241d15; --ink2:#6d5f4d; --ink3:#9a8b76;
-  --line:#e3d9c8; --line2:#d5c8b2;
-  --wood1:#dcb478; --wood2:#c79a5a; --wood3:#b07f42; --woodline:#8a6a3e;
-  --accent:#b23b30; --accent-soft:#e8cfc9; --jade:#2f6b5a; --jade-soft:#d7e6df;
-  --gold:#a8842c; --shadow:0 10px 30px rgba(60,40,20,.12);
+  /* 2026-12-16 클래식 우드 & 아케이드 펠트 테마 */
+  --bg:#F7F2E8; --bg2:#EFE6D5; --panel:#FFFDF8; --panel2:#F4ECDD;
+  --ink:#2C221E; --ink2:#5A4B40; --ink3:#7B6B5C;
+  --line:#E4D8C4; --line2:#D3C4AB;
+  --wood1:#DDBB86; --wood2:#C49154; --wood3:#9E6A2E; --woodline:#6B4A24;
+  --accent:#B45309; --accent-soft:#F4DEC0; --jade:#2F5D50; --jade-soft:#D6E8E0;
+  --felt:#2F5D50;
+  --gold:#A16207; --shadow:0 10px 30px rgba(72,48,20,.14);
   --r:18px;
   --font-d:'Jua','Do Hyeon',system-ui,sans-serif;
   --font-b:'Pretendard','-apple-system',system-ui,sans-serif;
@@ -45,12 +47,13 @@
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#15120f; --bg2:#1b1712; --panel:#211b15; --panel2:#2a231b;
-    --ink:#f4ead9; --ink2:#b2a48d; --ink3:#847763;
-    --line:#332b22; --line2:#443a2d;
-    --wood1:#7a5934; --wood2:#63452a; --wood3:#4e351f; --woodline:#31220f;
-    --accent:#e07a6d; --accent-soft:#4a2c26; --jade:#6fbaa2; --jade-soft:#22382f;
-    --gold:#d0aa52; --shadow:0 10px 30px rgba(0,0,0,.4);
+    --bg:#1B1512; --bg2:#241B16; --panel:#261E19; --panel2:#30251E;
+    --ink:#F6EEE1; --ink2:#CBBAA6; --ink3:#9C8976;
+    --line:#3D3027; --line2:#4E3E32;
+    --wood1:#8A6238; --wood2:#6E4B2A; --wood3:#533620; --woodline:#31200F;
+    --accent:#F0A24A; --accent-soft:#47301B; --jade:#6FBFA6; --jade-soft:#1F3A32;
+    --felt:#1E3A33;
+    --gold:#D9AE55; --shadow:0 10px 30px rgba(0,0,0,.45);
   }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -541,6 +544,23 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .arc-item{min-height:44px}
 .online-bar .ob-copy{min-height:44px;min-width:44px}
 .copy-fallback{min-height:56px}
+/* ---------- 2026-12-16 클래식 우드 & 아케이드 펠트 테마 보강 ---------- */
+body{background:
+  repeating-linear-gradient(90deg, rgba(120,80,30,.035) 0 2px, transparent 2px 14px),
+  radial-gradient(120% 80% at 50% -10%, var(--bg2) 0%, transparent 60%),
+  var(--bg)}
+.brand-mark{background:linear-gradient(150deg,var(--wood1),var(--wood3)); box-shadow:inset 0 0 0 1px rgba(255,255,255,.28), 0 4px 12px rgba(120,80,30,.28)}
+.card-art{background:linear-gradient(160deg,var(--wood1),var(--wood3))}
+.daily-row{background:linear-gradient(150deg,var(--felt),#22453B)}
+.daily-row:active{transform:scale(.99)}
+.home{padding:calc(env(safe-area-inset-top) + 4px) 18px calc(24px + env(safe-area-inset-bottom))}
+.cards{gap:12px}
+.card{box-shadow:0 1px 0 rgba(255,255,255,.5) inset, var(--shadow)}
+.card-art::after{content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(60,35,10,.08) 0 1px, transparent 1px 9px); pointer-events:none}
+.fav-bar{margin:10px 0 4px}
+.fav-pin{background:var(--panel2)}
+.seg button.on{background:var(--accent); color:#fff}
+.btn:focus-visible,button:focus-visible{outline:2px solid #B45309; outline-offset:2px}
 </style>
 </head>
 <body>
@@ -571,14 +591,14 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       </div>
     </div>
     <div class="fav-note hidden" id="favNote"></div>
-    <div class="fav-pin" id="rowFavDefault" role="button" tabindex="0">
+    <div class="fav-pin hidden" id="rowFavDefault" role="button" tabindex="0">
       <div>
         <div class="fp-txt">⭐ 내 시작 화면을 기본으로 열기</div>
         <div class="fp-sub">앱을 열면 즐겨찾기한 게임만 먼저 보여 줘요</div>
       </div>
       <div class="switch" id="swFavDefault"></div>
     </div>
-    <div class="diffbar">
+    <div class="diffbar hidden" id="homeDiffBar" aria-hidden="true">
       <span class="lbl">난이도</span>
       <div class="seg" id="homeDiff">
         <button data-diff="easy">쉬움</button>
@@ -801,6 +821,6 @@ setTimeout(function () {
   } catch (e) { }
 }, 3000);
 </script>
-<script src="pwa.js?v=20261216p"></script>
+<script src="pwa.js?v=20261216q"></script>
 </body>
 </html>
