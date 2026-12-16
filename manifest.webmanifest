@@ -1,0 +1,33 @@
+{
+ "name": "보드게임 한 판 — 오목·장기·체스·바둑·테트리스",
+ "short_name": "보드게임 한 판",
+ "description": "오목·장기·체스·바둑·테트리스를 설치 없이 브라우저에서 AI와 바로 즐기는 무료 보드게임. 코치 모드로 규칙과 추천 자리를 배울 수 있어요.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f2ece1",
+ "theme_color": "#c79a5a",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
