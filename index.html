@@ -252,6 +252,72 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .rev-good{color:var(--jade)}
 .rev-alt{color:var(--jade)}
 .rev-foot{margin:0 0 14px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+/* ---------- 난이도 잠금 ---------- */
+.diffbar .lock-btn{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:13px;color:var(--ink2);flex:none;transition:.15s}
+.diffbar .lock-btn.on{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 4px 10px rgba(178,59,48,.28)}
+.gtools .lock-btn{width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;font-size:13px;flex:none}
+.gtools .lock-btn.on{background:var(--accent);border-color:transparent;color:#fff}
+/* ---------- 관전 컨트롤 · 온보딩 ---------- */
+.auto-bar{display:flex;align-items:center;gap:6px;padding:0 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.auto-bar::-webkit-scrollbar{display:none}
+.auto-bar .seg{flex:none}
+.auto-bar .seg button{padding:6px 9px;font-size:11.5px}
+.auto-bar .chip-btn{flex:none}
+.onboard{margin:0 0 8px;padding:9px 12px;border-radius:12px;background:var(--jade-soft);color:var(--jade);font-size:12px;line-height:1.5;display:none;align-items:center;gap:8px}
+.onboard.on{display:flex}
+.onboard span{flex:1;min-width:0}
+.onboard button{flex:none;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--jade);color:#fff}
+/* ---------- 관전·학습 · 지난 기보 ---------- */
+.learn-row{width:100%;display:flex;align-items:center;gap:10px;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);text-align:left}
+.learn-row:active{transform:scale(.99)}
+.learn-row .l-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--jade-soft);font-size:15px;flex:none}
+.learn-row .l-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.learn-row .l-txt b{font-size:13.5px;font-weight:600}
+.learn-row .l-txt span{font-size:11.5px;color:var(--ink3)}
+.learn-row .l-go{font-size:11.5px;font-weight:600;color:var(--jade);flex:none}
+.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.learn-grid button{height:46px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.learn-grid button:active{background:var(--panel)}
+.archive-row{width:100%;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;box-shadow:var(--shadow);text-align:left}
+.archive-row:active{transform:scale(.99)}
+.archive-row .a-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--jade-soft);color:var(--jade);font-size:14px;flex:none}
+.archive-row .a-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.archive-row .a-txt b{font-size:13.5px;color:var(--ink);font-weight:600}
+.archive-row .a-txt span{font-size:11.5px;color:var(--ink3)}
+.archive-row .a-go{font-size:12px;color:var(--jade);font-weight:600;flex:none}
+.arc-item{width:100%;display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;text-align:left}
+.arc-item:active{background:var(--panel)}
+.arc-item .ai-tag{flex:none;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 7px;background:var(--jade-soft);color:var(--jade)}
+.arc-item .ai-tag.watch{background:rgba(168,132,44,.16);color:var(--gold)}
+.arc-item .ai-tag.two{background:var(--accent-soft);color:var(--accent)}
+.arc-item .ai-main{flex:1;min-width:0}
+.arc-item .ai-top{font-size:13px;color:var(--ink);font-weight:600}
+.arc-item .ai-sub{font-size:11.5px;color:var(--ink3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arc-item .ai-res{flex:none;font-size:12px;font-weight:700;color:var(--ink2)}
+.arc-item .ai-res.win{color:var(--jade)}
+.arc-item .ai-res.lose{color:var(--accent)}
+/* ---------- 지난 기보 다시 보기 ---------- */
+.replay{padding:calc(env(safe-area-inset-top) + 4px) 12px calc(10px + env(safe-area-inset-bottom))}
+.replay-head{display:flex;align-items:center;gap:8px;padding:4px 0 6px}
+.replay-title{flex:1;min-width:0}
+.replay-title b{font-family:var(--font-d);font-weight:400;font-size:18px;display:block;line-height:1.2}
+.replay-title span{font-size:11.5px;color:var(--ink3)}
+.replay-boardwrap{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0}
+.replay-info{padding:8px 2px 2px;font-size:12.5px;color:var(--ink2);min-height:22px;line-height:1.45}
+.replay-info .replay-move{font-family:var(--font-n);letter-spacing:.3px;color:var(--ink)}
+.replay-range{width:100%;accent-color:var(--accent);margin:2px 0 8px}
+.replay-ctl{display:flex;gap:8px;padding:0 0 8px}
+.replay-ctl .rb{flex:1;height:42px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.replay-ctl .rb:active{background:var(--panel2)}
+.replay-ctl .rb:disabled{opacity:.4}
+.replay-actions{display:flex;gap:8px}
+.replay-actions .bar-btn{flex:1}
+/* ---------- 기록 내보내기/불러오기 ---------- */
+.rec-ta{width:100%;min-height:88px;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:11.5px;line-height:1.5;font-family:var(--font-b);white-space:pre-wrap;word-break:break-all;resize:vertical}
+.rec-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rec-msg{margin:0 0 10px;padding:9px 11px;border-radius:11px;background:var(--jade-soft);color:var(--jade);font-size:12px;line-height:1.5;font-weight:600}
+.rec-msg.err{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:430px){ .gtools{flex-wrap:wrap;overflow:visible;row-gap:6px} }
 @media (max-width:360px){
   .gtools .seg button{padding:6px 8px;font-size:11px}
   .chip-btn{padding:7px 9px;font-size:11px}
@@ -288,11 +354,14 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
         <button data-diff="normal">보통</button>
         <button data-diff="hard">어려움</button>
       </div>
+      <button class="lock-btn" id="homeLock" type="button" aria-label="난이도 잠금" aria-pressed="false">🔒</button>
     </div>
     <div id="homeResume" class="hidden"></div>
     <div id="dailyRow"></div>
     <div class="cards" id="cards"></div>
+    <button class="learn-row" id="btnLearn" type="button"><span class="l-ico">👀</span><span class="l-txt"><b>관전·학습</b><span>AI끼리 두는 걸 지켜보고 복기로 되짚어 보세요</span></span><span class="l-go">열기 ›</span></button>
     <div id="homeStats"></div>
+    <button class="archive-row" id="btnArchive" type="button"><span class="a-ico">📜</span><span class="a-txt"><b>지난 기보</b><span id="archiveCount">아직 저장된 기보가 없어요</span></span><span class="a-go">열기 ›</span></button>
     <div class="home-foot">
       <div class="toggle-row" id="rowCoach">
         <div>
@@ -354,10 +423,22 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
         <button data-diff="normal">보통</button>
         <button data-diff="hard">어려움</button>
       </div>
+      <button class="lock-btn" id="gameLock" type="button" aria-label="난이도 잠금" aria-pressed="false">🔒</button>
       <button class="chip-btn" id="btnCoach">코치</button>
       <button class="chip-btn" id="btnHint">힌트</button>
       <button class="chip-btn watch" id="btnAuto">자동 대국</button>
       <button class="chip-btn" id="btnReview">복기 분석</button>
+      <button class="chip-btn" id="btnTwoP" type="button" aria-pressed="false">2인 대전</button>
+    </div>
+    <div class="onboard" id="onboardTip"><span>도구가 두 줄로 모두 보여요. <b>자동 대국</b>으로 AI끼리 두는 모습을 지켜보고, <b>복기 분석</b>으로 최근 수를 되짚어 보세요.</span><button id="onboardClose" type="button">확인</button></div>
+    <div class="auto-bar hidden" id="autoBar">
+      <div class="seg" id="autoSpeed" role="group" aria-label="관전 속도">
+        <button type="button" data-sp="0.5">0.5x</button>
+        <button type="button" data-sp="1" class="on">1x</button>
+        <button type="button" data-sp="2">2x</button>
+      </div>
+      <button type="button" class="chip-btn" id="btnStep">한 수 보기</button>
+      <button type="button" class="chip-btn" id="btnDirect">직접 이어 두기</button>
     </div>
     <div class="boardwrap" id="boardwrap">
       <canvas id="board"></canvas>
@@ -372,6 +453,24 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
       <button class="bar-btn" id="btnUndo">무르기</button>
       <button class="bar-btn" id="btnNew">새 대국</button>
       <button class="bar-btn" id="btnExtra">규칙</button>
+    </div>
+  </section>
+  <!-- ============ REPLAY (지난 기보 다시 보기) ============ -->
+  <section class="screen replay hidden" id="screenReplay">
+    <div class="replay-head">
+      <button class="icon-btn" id="btnReplayBack" type="button" aria-label="지난 기보 목록으로">‹</button>
+      <div class="replay-title"><b id="replayTitle">지난 기보</b><span id="replaySub"></span></div>
+    </div>
+    <div class="replay-boardwrap" id="replayWrap"><canvas id="rboard"></canvas></div>
+    <div class="replay-info" id="replayInfo">—</div>
+    <input class="replay-range" id="replayRange" type="range" min="0" max="0" step="1" value="0" aria-label="수순 이동">
+    <div class="replay-ctl">
+      <button class="rb" id="btnReplayPrev" type="button">◀ 이전 수</button>
+      <button class="rb" id="btnReplayNext" type="button">다음 수 ▶</button>
+    </div>
+    <div class="replay-actions">
+      <button class="bar-btn" id="btnReplayReview" type="button">🔍 복기 분석</button>
+      <button class="bar-btn primary" id="btnReplayHome" type="button">홈으로</button>
     </div>
   </section>
 </div>
