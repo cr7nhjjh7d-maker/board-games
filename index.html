@@ -30,6 +30,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c79a5a'/%3E%3Cline x1='8' y1='8' x2='24' y2='24' stroke='%235a3d1a' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%231d1a16'/%3E%3C/svg%3E">
 <title>보드게임 한 판 — 오목·장기·체스·바둑·테트리스</title>
+<script>try{var _u=null;try{_u=JSON.parse(localStorage.getItem('bg.ui'));}catch(e2){}var _rr=document.documentElement;if(_u&&(_u.fs==='sm'||_u.fs==='lg'))_rr.setAttribute('data-fs',_u.fs);if(_u&&_u.pad==='tight')_rr.setAttribute('data-pad','tight');}catch(e3){}</script>
 <script>try{var _t=null;try{_t=localStorage.getItem('px.theme');}catch(e){}if(_t!=='dark'&&_t!=='light'){_t='auto';}document.documentElement.setAttribute('data-theme',_t);try{var _m=document.querySelector('meta[name="color-scheme"]');if(_m&&_t!=='auto')_m.setAttribute('content',(_t==='dark'?'dark light':'light dark'));}catch(e){}}catch(e){}</script>
 <style>
 :root{
@@ -226,7 +227,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .bar-btn:disabled{opacity:.4}
 
 /* coach chip over board */
-.coach-chip{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(20,16,12,.88);
+.coach-chip{position:absolute;left:8px;right:8px;top:6px;pointer-events:none;background:rgba(20,16,12,.88);
   color:#fff;border-radius:12px;padding:9px 12px;font-size:12px;line-height:1.35;
   display:none;gap:8px;align-items:center;backdrop-filter:blur(8px)}
 .coach-chip.on{display:flex}
@@ -614,6 +615,65 @@ body{background:
 .hint-flow .hf-t{font-size:8.5px;font-weight:700;fill:var(--ink2)}
 .hint-flow .hf-e{font-size:12px}
 .hint-flow .hf-kw{margin:4px 0 0;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--ink2)}
+
+/* ---------- 화면 꾹 누르기: 텍스트 선택·콜아웃·드래그 방지 (입력·복사 칸은 예외) ---------- */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-drag:none}
+canvas,svg,img,.board-stage,.boardwrap,.card,.card-art,.ghead,.gtools,.gbar,.statusline,.duo-row,
+.archive-row,.learn-row,.resume-row,.toggle-row,.fav-bar,.diffbar,.online-bar,.tet-ctrl,.tet-tools,.coach-chip{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+button,a,.chip-btn,.bar-btn,.icon-btn,.seg button,.card-btn,.duo-card,.archive-row,.learn-row{touch-action:manipulation}
+input,textarea,select,[contenteditable="true"],.copy-fallback,.ask-copy,.resume-code,#resumeCode,#resumePaste,[data-selectable]{
+  -webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important;touch-action:auto!important}
+.resume-code{display:block;width:100%;min-height:86px;margin:10px 0 2px;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--ink);
+  font:12px/1.55 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;resize:vertical}
+.resume-note{margin:8px 0 2px;font-size:11.5px;line-height:1.6;color:var(--ink3)}
+/* ---------- 장기 선택·장군 오버레이 (캔버스 위에서 부드럽게 펄스) ---------- */
+.jg-ov{position:absolute;left:0;top:0;display:none;pointer-events:none;border-radius:50%;box-sizing:border-box;z-index:5}
+.jg-ov.sel{border:3px solid rgba(47,93,80,.95);
+  box-shadow:0 0 0 2px rgba(255,255,255,.5),0 0 16px 5px rgba(47,93,80,.5);
+  animation:jgPulse 1.6s ease-in-out infinite}
+.jg-ov.chk{border:3px solid rgba(198,45,35,.95);box-shadow:0 0 14px 5px rgba(214,66,52,.55);
+  animation:jgPulse 1.05s ease-in-out infinite;z-index:4}
+@keyframes jgPulse{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.07);opacity:.6}}
+@media (prefers-reduced-motion: reduce){.jg-ov.sel,.jg-ov.chk{animation:none}}
+
+/* ---------- 하단 화면 설정 바 (상단에 흩어져 있던 설정을 한 곳으로) ---------- */
+#pmThemeMount,#langSeg{display:none!important}
+.pm-dock{position:sticky;bottom:0;z-index:16;flex:none;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:4px 14px calc(4px + env(safe-area-inset-bottom));
+  background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 16px rgba(60,40,20,.06)}
+html[data-theme="dark"] .pm-dock{box-shadow:0 -6px 16px rgba(0,0,0,.35)}
+@media (prefers-color-scheme: dark){html[data-theme="auto"] .pm-dock{box-shadow:0 -6px 16px rgba(0,0,0,.35)}}
+.dock-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 20px;
+  border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  font-size:13px;font-weight:600;box-shadow:var(--shadow);touch-action:manipulation}
+.dock-btn:active{transform:scale(.98);background:var(--panel2)}
+.dock-btn .d-ico{font-size:15px;line-height:1}
+#screenHome{padding-bottom:0}
+#screenGame .gbar{padding-bottom:2px}
+#screenGame.tetris-on{padding-bottom:0}
+/* 설정 시트 */
+.set-block{margin:0 0 14px}
+.set-h{font-family:var(--font-n);font-size:12px;letter-spacing:.5px;color:var(--ink3);
+  text-transform:uppercase;margin:0 0 6px}
+.set-seg{display:flex;width:100%;gap:4px;background:var(--panel2);border:1px solid var(--line);
+  border-radius:12px;padding:4px}
+.set-seg button{flex:1;min-height:42px;border-radius:9px;font-size:13px;color:var(--ink2);font-weight:500;
+  touch-action:manipulation}
+.set-seg button.on{background:var(--ink);color:var(--bg);font-weight:700}
+/* 글자 크기 — 화면 전체를 같은 비율로 키우고 줄인다 (레이아웃은 그대로 다시 계산) */
+html[data-fs="sm"]{zoom:.92}
+html[data-fs="lg"]{zoom:1.12}
+/* 화면 여백 — 촘촘하면 여백을 줄여 한 화면에 더 담는다 */
+html[data-pad="tight"] .home{padding-left:12px;padding-right:12px}
+html[data-pad="tight"] .cards{gap:8px}
+html[data-pad="tight"] .ghead{padding-left:2px;padding-right:2px}
+html[data-pad="tight"] .boardwrap{padding:0}
+html[data-pad="tight"] .gtools{gap:5px}
+html[data-pad="tight"] .home-foot{gap:8px}
 </style>
 </head>
 <body>
@@ -663,6 +723,7 @@ body{background:
       <button class="lock-btn" id="homeLock" type="button" aria-label="난이도 잠금" aria-pressed="false">🔒</button>
     </div>
     <div id="homeResume" class="hidden"></div>
+    <button class="archive-row" id="btnResumeCode" type="button"><span class="a-ico">📥</span><span class="a-txt"><b>코드로 이어두기</b><span>받은 이어하기 코드를 붙여넣어 바로 이어 둬요</span></span><span class="a-go">열기 ›</span></button>
     <div id="dailyRow"></div>
     <div class="pm-badge" id="pmBadge" hidden></div>
     <div class="cards" id="cards"></div>
@@ -722,6 +783,7 @@ body{background:
         <span class="wf-r">&copy; 2026 Board Games</span>
       </div>
     </div>
+    <div class="pm-dock" id="pmDockHome"><button class="dock-btn" id="btnSettingsHome" type="button" aria-label="화면 설정"><span class="d-ico" aria-hidden="true">⚙️</span><span class="d-txt">화면 설정</span></button></div>
   </section>
 
   <!-- ============ GAME ============ -->
@@ -757,6 +819,7 @@ body{background:
       <button class="chip-btn" id="btnHint">힌트</button>
       <button class="chip-btn watch" id="btnAuto">자동 대국</button>
       <button class="chip-btn" id="btnReview">복기 분석</button>
+      <button class="chip-btn" id="btnSave" type="button">🔗 이어하기</button>
       <button class="chip-btn" id="btnAskAI" type="button">🤖 AI에게 묻기</button>
       <button class="chip-btn" id="btnTwoP" type="button" aria-pressed="false">2인 대전</button>
     </div>
@@ -809,6 +872,8 @@ body{background:
       </aside>
       <div class="board-stage" id="boardStage">
         <canvas id="board"></canvas>
+        <div class="jg-ov chk" id="jgChk" aria-hidden="true"></div>
+        <div class="jg-ov sel" id="jgSel" aria-hidden="true"></div>
         <div class="tet-incoming hidden" id="tetIncoming">▼<b id="tetIncomingCount">1</b></div>
       </div>
       <aside class="tet-side tet-side-r hidden" id="tetSideR">
@@ -844,6 +909,7 @@ body{background:
       <button class="bar-btn" id="btnNew">새 대국</button>
       <button class="bar-btn" id="btnExtra">규칙</button>
     </div>
+    <div class="pm-dock" id="pmDock"><button class="dock-btn" id="btnSettingsGame" type="button" aria-label="화면 설정"><span class="d-ico" aria-hidden="true">⚙️</span><span class="d-txt">화면 설정</span></button></div>
   </section>
   <!-- ============ REPLAY (지난 기보 다시 보기) ============ -->
   <section class="screen replay hidden" id="screenReplay">
@@ -871,16 +937,16 @@ body{background:
 <noscript><div style="padding:24px;font:15px/1.7 system-ui,sans-serif;text-align:center">이 게임은 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜고 새로고침해 주세요.</div></noscript>
 
 <script>window.__BG_API = 'https://board-games-api.boardgames-lobby.workers.dev';</script>
-<script src="sfx.min.js?v=20261216q"></script>
-<script src="engine-omok.min.js?v=20261216q"></script>
-<script src="engine-chess.min.js?v=20261216q"></script>
-<script src="engine-janggi.min.js?v=20261216q"></script>
-<script src="engine-go.min.js?v=20261216q"></script>
-<script src="online.min.js?v=20261216q"></script>
-<script src="i18n.min.js?v=20261216q"></script>
-<script src="app.min.js?v=20261216q"></script>
-<script src="features.min.js?v=20261216q"></script>
-<script src="tetris.min.js?v=20261216q"></script>
+<script src="sfx.min.js?v=20261217a"></script>
+<script src="engine-omok.min.js?v=20261217a"></script>
+<script src="engine-chess.min.js?v=20261217a"></script>
+<script src="engine-janggi.min.js?v=20261217a"></script>
+<script src="engine-go.min.js?v=20261217a"></script>
+<script src="online.min.js?v=20261217a"></script>
+<script src="i18n.min.js?v=20261217a"></script>
+<script src="app.min.js?v=20261217a"></script>
+<script src="features.min.js?v=20261217a"></script>
+<script src="tetris.min.js?v=20261217a"></script>
 <script>
 /* 스크립트가 로드되지 않았을 때(구형 웹뷰·차단 등) 빈 화면 대신 안내를 띄운다 */
 setTimeout(function () {
@@ -894,7 +960,7 @@ setTimeout(function () {
   } catch (e) { }
 }, 3000);
 </script>
-<script src="polish.js?v=20261216r"></script>
-<script src="pwa.js?v=20261216q"></script>
+<script src="polish.js?v=20261217a"></script>
+<script src="pwa.js?v=20261217a"></script>
 </body>
 </html>
