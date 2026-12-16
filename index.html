@@ -41,7 +41,7 @@ body{background:
   radial-gradient(120% 80% at 50% -10%, var(--bg2) 0%, transparent 60%),
   var(--bg);}
 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
-.hidden{display:none!important}
+.hidden{display:none!important;pointer-events:none!important}
 .app{position:fixed;inset:0;display:flex;justify-content:center}
 .screen{width:100%;max-width:600px;display:flex;flex-direction:column;min-height:0;
   padding:env(safe-area-inset-top) 0 0}
@@ -73,15 +73,19 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 .resume-row .r-txt b{color:var(--ink)}
 .resume-row .r-go{font-size:12px;color:var(--jade);font-weight:600;flex:none}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
-  padding:0;overflow:hidden;text-align:left;box-shadow:var(--shadow);transition:transform .12s}
-.card:active{transform:scale(.975)}
-.card-art{height:104px;background:linear-gradient(160deg,var(--wood1),var(--wood3));
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .12s}
+.card-btn{display:block;width:100%;padding:0;margin:0;text-align:left;color:inherit;
+  background:none;border:0;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none;
+  touch-action:manipulation}
+.card-btn:active{transform:scale(.975)}
+.card-art{display:block;height:104px;background:linear-gradient(160deg,var(--wood1),var(--wood3));
   position:relative;overflow:hidden}
 .card-art svg{display:block;width:100%;height:100%}
 .card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px 13px}
-.card-name{font-family:var(--font-d);font-size:19px;letter-spacing:-.3px}
-.card-sub{color:var(--ink3);margin-top:1px;font-family:var(--font-n);letter-spacing:.3px;font-size:12px}
-.card-rec{color:var(--ink2);text-align:right;white-space:nowrap;font-family:var(--font-n);font-size:13px}
+.cm-txt{display:block;min-width:0}
+.card-name{display:block;font-family:var(--font-d);font-size:19px;letter-spacing:-.3px}
+.card-sub{display:block;color:var(--ink3);margin-top:1px;font-family:var(--font-n);letter-spacing:.3px;font-size:12px}
+.card-rec{color:var(--ink2);text-align:right;white-space:nowrap;font-family:var(--font-n);font-size:13px;flex:none}
 .card-rec b{color:var(--accent);font-weight:600}
 .home-foot{margin-top:6px;display:flex;flex-direction:column;gap:10px}
 .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -383,14 +387,14 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 .fav-pin .fp-sub{font-size:11px;color:var(--ink3);margin-top:2px}
 .cards .card:last-child:nth-child(odd){grid-column:1 / -1}
 .card{cursor:pointer}
-.fav-star{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+.fav-star{position:absolute;top:8px;right:8px;z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
   background:rgba(22,16,10,.5);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:17px;line-height:1;z-index:2;
   text-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .12s, background .15s}
 .fav-star:active{transform:scale(.9)}
 .fav-star.on{background:var(--gold);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(168,132,44,.35)}
 .card.editing{outline:2px solid var(--line2)}
 .card.editing.fav{outline:2px solid var(--gold)}
-.fav-flag{padding:0 13px 12px;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.fav-flag{display:block;padding:0 13px 12px;font-size:11.5px;font-weight:600;color:var(--ink3)}
 .card.editing.fav .fav-flag{color:var(--gold)}
 .cards.editing .card:active{transform:scale(.985)}
 .fav-empty{grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;
@@ -483,7 +487,7 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);
   background:rgba(25,20,14,.92);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;
-  z-index:60;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+  z-index:60;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 /* ---------- WEB FOOTER ---------- */
 .web-note{margin:14px 2px 0;padding:11px 12px;border-radius:12px;background:var(--panel2);
   border:1px solid var(--line);font-size:11.5px;line-height:1.65;color:var(--ink2)}
@@ -492,6 +496,8 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
   justify-content:space-between;gap:10px;font-size:11px;color:var(--ink3);letter-spacing:.2px}
 .web-foot .wf-r{font-family:var(--font-n);letter-spacing:.6px;text-transform:uppercase}
 .icon-btn.on{background:var(--jade-soft);border-color:transparent;color:var(--jade)}
+.boot-err{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;
+  background:rgba(25,20,14,.94);color:#fff;padding:12px 14px;border-radius:12px;font-size:12.5px;line-height:1.5;text-align:center}
 </style>
 </head>
 <body>
@@ -728,15 +734,28 @@ canvas{display:block;border-radius:14px;box-shadow:0 8px 24px rgba(50,30,10,.18)
 <noscript><div style="padding:24px;font:15px/1.7 system-ui,sans-serif;text-align:center">이 게임은 자바스크립트가 필요해요. 브라우저 설정에서 자바스크립트를 켜고 새로고침해 주세요.</div></noscript>
 
 <script>window.__BG_API = 'https://board-games-api.boardgames-lobby.workers.dev';</script>
-<script src="sfx.min.js?v=20261216g"></script>
-<script src="engine-omok.min.js?v=20261216g"></script>
-<script src="engine-chess.min.js?v=20261216g"></script>
-<script src="engine-janggi.min.js?v=20261216g"></script>
-<script src="engine-go.min.js?v=20261216g"></script>
-<script src="online.min.js?v=20261216g"></script>
-<script src="i18n.min.js?v=20261216g"></script>
-<script src="app.min.js?v=20261216g"></script>
-<script src="features.min.js?v=20261216g"></script>
-<script src="tetris.min.js?v=20261216g"></script>
+<script src="sfx.min.js?v=20261216h"></script>
+<script src="engine-omok.min.js?v=20261216h"></script>
+<script src="engine-chess.min.js?v=20261216h"></script>
+<script src="engine-janggi.min.js?v=20261216h"></script>
+<script src="engine-go.min.js?v=20261216h"></script>
+<script src="online.min.js?v=20261216h"></script>
+<script src="i18n.min.js?v=20261216h"></script>
+<script src="app.min.js?v=20261216h"></script>
+<script src="features.min.js?v=20261216h"></script>
+<script src="tetris.min.js?v=20261216h"></script>
+<script>
+/* 스크립트가 로드되지 않았을 때(구형 웹뷰·차단 등) 빈 화면 대신 안내를 띄운다 */
+setTimeout(function () {
+  if (window.__BG || window.__BG_BOOT_NOTICE) return;
+  window.__BG_BOOT_NOTICE = 1;
+  try {
+    var d = document.createElement('div');
+    d.className = 'boot-err';
+    d.textContent = '게임을 불러오지 못했어요. 화면을 새로고침해 주세요.';
+    document.body.appendChild(d);
+  } catch (e) { }
+}, 3000);
+</script>
 </body>
 </html>
