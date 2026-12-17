@@ -1,7 +1,7 @@
 /* Service Worker — board-games (정적 에셋만 캐시 · 외부/동적 API는 캐시하지 않고 네트워크 통과) */
 'use strict';
-var VERSION = 'bg-pwa-board-games-fav1-20261217d-r9';
-var PRECACHE = ["./", "./index.html", "./app.min.js", "./i18n.min.js", "./features.min.js", "./tetris.min.js", "./online.min.js", "./sfx.min.js", "./engine-omok.min.js", "./engine-go.min.js", "./engine-janggi.min.js", "./engine-chess.min.js", "./pwa.js?v=20261217d", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./polish.js?v=20261217d"];
+var VERSION = 'bg-pwa-board-games-fav1-20261217e-r10';
+var PRECACHE = ["./", "./index.html", "./app.min.js", "./i18n.min.js", "./features.min.js", "./tetris.min.js", "./online.min.js", "./sfx.min.js", "./engine-omok.min.js", "./engine-go.min.js", "./engine-janggi.min.js", "./engine-chess.min.js", "./pwa.js?v=20261217e", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./polish.js?v=20261217e"];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
