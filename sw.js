@@ -1,6 +1,6 @@
 /* Service Worker — board-games (정적 에셋만 캐시 · 외부/동적 API는 캐시하지 않고 네트워크 통과) */
 'use strict';
-var VERSION = 'bg-pwa-board-games-fav1-20261220a-voice';
+var VERSION = 'bg-pwa-board-games-fav1-20261220b-voice';
 var PRECACHE = ["./", "./index.html", "./app.min.js", "./i18n.min.js", "./features.min.js", "./tetris.min.js", "./online.min.js", "./sfx.min.js", "./engine-omok.min.js", "./engine-go.min.js", "./engine-janggi.min.js", "./engine-chess.min.js", "./pwa.js?v=20261218c", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./polish.js?v=20261218c"];
 
 self.addEventListener('install', function (e) {
